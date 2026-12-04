@@ -28,8 +28,10 @@ film simulations. It does not repair image stabilization.
 The following photographs show the looks, paired with the filter descriptions in ascending original filename order:
 `PC040164.JPG`, then `PC040166.JPG` through `PC040171.JPG`.
 
-> **Photo copyright:** These photographs are © 2026 MrJoshMurray, all rights reserved. They are excluded from this
-> project's MIT licence. No permission is granted to reuse, copy, distribute, or modify them.
+> **Photo copyright:** These photographs and the six-filter collage are © 2026 MrJoshMurray, all rights reserved. They
+> are excluded from this project's MIT licence. No permission is granted to reuse, copy, distribute, or modify them.
+
+<p><a href="images/art-filters/art-filter-collage.png"><img src="images/art-filters/art-filter-collage.png" alt="Six-panel Olympus PEN E-P1 collage comparing LEICA M, PRO-MIST, ORANGE &amp; TEAL, EVERYTHING, TRI-X 400, and CINE 800" width="720"></a></p>
 
 <table>
   <tr>
