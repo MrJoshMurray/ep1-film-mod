@@ -1,5 +1,8 @@
 # Olympus PEN E-P1 Complete 6-Slot Film Pack + No-IBIS Mod (`BODY 1.9`)
 
+This unofficial firmware suppresses the E-P1's broken-IBIS warning and replaces all six stock ART filters with modern
+film simulations. It does not repair image stabilization.
+
 > [!CAUTION]
 > **Experimental, unofficial firmware. Use entirely at your own risk.**
 > There is **no established unbricking / recovery procedure** for an Olympus PEN E-P1 if a firmware flash is
