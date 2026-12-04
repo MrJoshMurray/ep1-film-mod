@@ -1,0 +1,10 @@
+build/
+*.BIN
+*.bin
+*.ORF
+*.orf
+*.cube
+__pycache__/
+*.py[cod]
+.DS_Store
+._*

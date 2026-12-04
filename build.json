@@ -1,0 +1,412 @@
+{
+  "name": "ep1-film-mod-v1.9-experimental",
+  "base_sha256": "5d132d8482714294a8157f3dc857a93550fdd9a3c3e2cb42714daf4c2dcbe654",
+  "result_sha256": "ae427ef75497b505d158776287158160cdd5627e62d74b075f5dbc20148b96f3",
+  "model": "0680",
+  "build": "1402",
+  "display_version": "1.9",
+  "context_checks": [
+    {
+      "id": "ibis_setter_context",
+      "block": 0,
+      "offset": "0x2b8fd",
+      "length": 11,
+      "expect_sha256": "e2e4a16ab8251e878019b8d88e1b15dd00e35c1ff38be5c30407ebe88e8c2c8a"
+    },
+    {
+      "id": "version_display_context",
+      "block": 0,
+      "offset": "0x1dc646",
+      "length": 37,
+      "expect_sha256": "48f8cd78ae47c691cde9413ff7fbd4b02c4de99e0fb864b56d36fa88123a69bd"
+    },
+    {
+      "id": "soft_focus_liveview_context",
+      "block": 0,
+      "offset": "0x3a3633",
+      "length": 12,
+      "expect_sha256": "7548764c6a70b7e2f20c013881b22b156d70f6e7d7742ec377f9cc405c6171fa"
+    },
+    {
+      "id": "soft_focus_still_context",
+      "block": 0,
+      "offset": "0x3de458",
+      "length": 12,
+      "expect_sha256": "4703d61b1dbb6cf4582ece7dc9504a8f33f48b85b95ddfec555acf5a8e930cef"
+    }
+  ],
+  "patches": [
+    {
+      "id": "disable_ibis_startup",
+      "block": 0,
+      "offset": "0x2b8fe",
+      "runtime_address": "0x6f1bcd1e",
+      "length": 1,
+      "expect_sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "new_hex": "00",
+      "note": "Stabilizer type setter writes 0 instead of 1 at startup (same as BODY 1.5 no-IBIS mod)"
+    },
+    {
+      "id": "firmware_version_marker_1_9",
+      "block": 0,
+      "offset": "0x1dc652",
+      "runtime_address": "0x6f36da72",
+      "length": 3,
+      "expect_sha256": "53e961fee3e55d589e878b63761402da2de0b0b64b8f6e435490f3d9865d29b8",
+      "new_hex": "2c3900",
+      "note": "Displays BODY 1.9 in MENU > Setup > FIRMWARE"
+    },
+    {
+      "id": "everything_stage1_iso200_from_natural",
+      "block": 0,
+      "offset": "0x169b54",
+      "runtime_address": "0x6f2faf74",
+      "length": 512,
+      "expect_sha256": "a6425323eccbacacb3f1f81698bc90e9f410dc9c2ea8bdcb7398202d31040856",
+      "copy_from_block0_offset": "0x167354",
+      "copy_expect_sha256": "aa1481eca8c42bedfeabd9d2ad4b3b7fbdbb42b69f5885b4a6920315833f50cf",
+      "note": "Replaces LIGHT TONE Stage-1 curve (flag41=1) with stock Natural base RGB gamma curve"
+    },
+    {
+      "id": "everything_stage1_iso100_from_natural",
+      "block": 0,
+      "offset": "0x169154",
+      "runtime_address": "0x6f2fa574",
+      "length": 512,
+      "expect_sha256": "be89b8646414add06d2cca0d56319cc9cb6516944ad53b446797daa0be429ce7",
+      "copy_from_block0_offset": "0x166f54",
+      "copy_expect_sha256": "f37f616735202dd577c8bded5356860bea5d4aeeec511703d782d43d5cc879c1",
+      "note": "Replaces LIGHT TONE Stage-1 curve (flag41=0) with stock Natural ISO 100 base RGB gamma curve"
+    },
+    {
+      "id": "everything_stage2_y_curve",
+      "block": 0,
+      "offset": "0x16d554",
+      "runtime_address": "0x6f2fe974",
+      "length": 512,
+      "expect_sha256": "4e4efc6cac27561a92932e7e0ecc4cb66573eaae6c4897a9b01748964634e041",
+      "new_hex": "1400160019001c001f002100250028002b002e003200350039003c004000440048004c005000540059005d00620067006c00720077007d00830089008e0094009a00a100a700ad00b300b900bf00c500cb00d100d700dd00e200e800ed00f300f800fe00040109010f0114011a011f0125012a01300135013b01400146014b01510156015c01610166016c01710176017c01810186018b01900195019a019f01a401a901ae01b301b701bc01c101c501ca01ce01d301d701dc01e001e401e901ed01f101f501fa01fe01020206020a020e02120216021b021f02230227022a022e02320236023a023e02420246024a024e025102550259025d026102640268026c027002740277027b027f02830286028a028e029102950299029c02a002a402a702ab02ae02b202b602b902bd02c002c402c702cb02ce02d202d502d802dc02df02e302e602e902ed02f002f302f602fa02fd0200030303060309030d0310031303160319031c031f032203250328032b032e0331033403370339033c033f034203450348034b034d0350035303560359035b035e0361036403660369036c036f0371037403770379037c037f0381038403860389038b038e0391039303960398039b039d03a003a203a503a703aa03ac03af03b103b403b703b903bc03bf03c103c403c703ca03cd03cf03d203d503d803db03de03e003e303e603e903ec03",
+      "note": "EVERYTHING v2 (Panel 4) luminance curve: soft matte toe, luminous midtones, smooth highlight roll-off"
+    },
+    {
+      "id": "everything_6axis_saturation",
+      "block": 0,
+      "offset": "0x171930",
+      "runtime_address": "0x6f302d50",
+      "length": 12,
+      "expect_sha256": "58ebc8ccf1afa10693b9bdf01d6f57fa9f33cc8bb09a47988c5caf0426fc9648",
+      "new_hex": "34003000acffb8ffb3fff8ff",
+      "note": "EVERYTHING v1.7 6-axis saturation in hardware [R,Y,B,G,C,M] order: balanced Red/Yellow vibrancy, muted sage Greens & sky Blues"
+    },
+    {
+      "id": "everything_6axis_hue",
+      "block": 0,
+      "offset": "0x17193c",
+      "runtime_address": "0x6f302d5c",
+      "length": 12,
+      "expect_sha256": "7d38d9e543a1e6c7fc2ce6cf2a8b150081116a0a193b0b0e1f5334bb45a27ecb",
+      "new_hex": "fbff030006000e000600fcff",
+      "note": "EVERYTHING v1.7 6-axis hue in hardware [R,Y,B,G,C,M] order: warm skin/tan tones and olive-sage foliage"
+    },
+    {
+      "id": "orange_teal_wb_tint",
+      "block": 0,
+      "offset": "0x171568",
+      "runtime_address": "0x6f302988",
+      "length": 4,
+      "expect_sha256": "ec7fb45d33cac3df1c5be607aaaa35359fa0a384947ee887412f231006f42c20",
+      "new_hex": "1401ee00",
+      "note": "ORANGE & TEAL WB multipliers (276, 238)/256: subtle warm amber tint replacing stock cool blue cast"
+    },
+    {
+      "id": "orange_teal_stage1_iso200_from_natural",
+      "block": 0,
+      "offset": "0x169954",
+      "runtime_address": "0x6f2fad74",
+      "length": 512,
+      "expect_sha256": "201551439b033538ff393227231aac332d2c0af76c6c6048f4eb2a1a4e4dda25",
+      "copy_from_block0_offset": "0x167354",
+      "copy_expect_sha256": "aa1481eca8c42bedfeabd9d2ad4b3b7fbdbb42b69f5885b4a6920315833f50cf",
+      "note": "Replaces PALE&LIGHT Stage-1 curve (flag41=1) with stock Natural base RGB gamma curve"
+    },
+    {
+      "id": "orange_teal_stage1_iso100_from_natural",
+      "block": 0,
+      "offset": "0x168f54",
+      "runtime_address": "0x6f2fa374",
+      "length": 512,
+      "expect_sha256": "41ce28b7cba09606b173a9ec1d730a9dbe8f319b78b06f11f555d314ed6864ab",
+      "copy_from_block0_offset": "0x166f54",
+      "copy_expect_sha256": "f37f616735202dd577c8bded5356860bea5d4aeeec511703d782d43d5cc879c1",
+      "note": "Replaces PALE&LIGHT Stage-1 curve (flag41=0) with stock Natural ISO 100 base RGB gamma curve"
+    },
+    {
+      "id": "orange_teal_stage2_y_curve",
+      "block": 0,
+      "offset": "0x16d354",
+      "runtime_address": "0x6f2fe774",
+      "length": 512,
+      "expect_sha256": "748b47a0046576885d7ba885e5cf0483dbcf00e3f2946b0a4617cfe600a9ce44",
+      "new_hex": "0c000e00100012001400160018001a001c001f0021002400260029002b002e0031003300360039003c003f004200450048004b004e005200550059005c006000640068006c007000740078007c008000850089008d00920096009b009f00a400a800ad00b100b600ba00bf00c300c800cc00d000d500d900de00e200e700eb00f000f500f900fe00030107010c01110115011a011f01240128012d01320137013c01400145014a014f01540158015d01620167016c01700175017a017f01830188018d01910196019b01a001a401a901ae01b301b801bc01c101c601cb01d001d401d901de01e301e801ec01f101f601fb01ff01040209020d02120217021b022002250229022e02320237023b024002440248024d02510255025a025e02620267026b026f02730278027c028002840288028c029102950299029d02a102a502a902ad02b102b502b902bd02c102c502c902cd02d102d502d902dd02e102e402e802ec02f002f402f802fb02ff02030307030a030e031203160319031d032103240328032b032f03330336033a033d034103440348034b034f035203560359035d036003640367036b036e037103750378037b037f038203850388038c038f039203950399039c039f03a203a503a803ab03af03b203b503b803bb03be03c103c403c703ca03cd03d003d303d603d903dc03df03e203e503e703ea03ed03f003",
+      "note": "ORANGE & TEAL architectural S-curve: deep blacks (replaces washed gray 46), metallic highlight roll-off"
+    },
+    {
+      "id": "orange_teal_6axis_saturation",
+      "block": 0,
+      "offset": "0x171918",
+      "runtime_address": "0x6f302d38",
+      "length": 12,
+      "expect_sha256": "48e4d5c3cdb029f5944bbf37bb09b89f7885017e9dcf3fc83562be7847b37044",
+      "new_hex": "30002d002d00b8ff3000e3ff",
+      "note": "ORANGE & TEAL v1.7 6-axis saturation in hardware [R,Y,B,G,C,M] order: rich Orange/Teal, muted foliage Greens"
+    },
+    {
+      "id": "orange_teal_6axis_hue",
+      "block": 0,
+      "offset": "0x171924",
+      "runtime_address": "0x6f302d44",
+      "length": 12,
+      "expect_sha256": "7d38d9e543a1e6c7fc2ce6cf2a8b150081116a0a193b0b0e1f5334bb45a27ecb",
+      "new_hex": "f6ff0a001c000e0006000a00",
+      "note": "ORANGE & TEAL v1.7 6-axis hue in hardware [R,Y,B,G,C,M] order: Blues rotated into petrol-teal, Reds/Yellows into copper-amber"
+    },
+    {
+      "id": "leica_m_monochrome_filter_matrix",
+      "block": 0,
+      "offset": "0x171696",
+      "runtime_address": "0x6f302ab6",
+      "length": 18,
+      "expect_sha256": "95019c4223df3cc57a55c06860abfd577cf4c07bea2ce88fea9e4507ac039b18",
+      "new_hex": "660080001a00660080001a00660080001a00",
+      "note": "LEICA M 3x3 monochrome yellow-orange filter matrix [102, 128, 26] per row (row sum = 256)"
+    },
+    {
+      "id": "leica_m_zero_chroma_saturation",
+      "block": 0,
+      "offset": "0x171900",
+      "runtime_address": "0x6f302d20",
+      "length": 12,
+      "expect_sha256": "ff14ce5594f23dce5da714f41958c6d26f824be00d06b615ee3a5210514dc749",
+      "new_hex": "80ff80ff80ff80ff80ff80ff",
+      "note": "LEICA M 6-axis saturation locked to -128 (0.00x chroma)"
+    },
+    {
+      "id": "leica_m_zero_hue_shift",
+      "block": 0,
+      "offset": "0x17190c",
+      "runtime_address": "0x6f302d2c",
+      "length": 12,
+      "expect_sha256": "32b598235134c643c99dce7211c2a0f5ba98056020a562bff34b9443c12ef338",
+      "new_hex": "000000000000000000000000",
+      "note": "LEICA M 6-axis hue zeroed"
+    },
+    {
+      "id": "leica_m_stage2_y_curve",
+      "block": 0,
+      "offset": "0x16d154",
+      "runtime_address": "0x6f2fe574",
+      "length": 512,
+      "expect_sha256": "90fe9fd9c5299f54d1223c80d69a8c5ef10cece1703ec23122a2f78174262086",
+      "new_hex": "000002000400060008000a000c000f0011001400160019001b001e0021002300260029002c002f003200350039003c003f00430047004a004e00520056005a005e00620066006a006e00720076007b007f00830087008c009000940098009c00a100a500aa00ae00b200b700bb00c000c500c900ce00d200d700dc00e000e500ea00ef00f400f800fd00020107010c01110115011a011f01240129012e01330138013d01410146014b01500155015a015f01640169016e01730178017d01820187018c01910196019b01a101a601ab01b001b501ba01c001c501ca01cf01d401d901de01e301e801ee01f301f801fd01010206020b02100215021a021f02230228022d02310236023b023f02440248024d02520256025b025f02640268026d02710276027a027f02830288028c029002950299029d02a202a602aa02af02b302b702bb02bf02c402c802cc02d002d402d802dc02e002e402e802ec02f002f402f802fb02ff02030307030b030e03120316031a031d032103250328032c033003330337033a033e034103450348034c034f03530356035a035d036103640367036b036e037103750378037b037f038203850388038b038f039203950398039b039e03a103a403a703aa03ad03b003b303b603b903bc03bf03c203c503c803cb03ce03d103d403d703d903dc03df03e203e503e703ea03ed03f003f303f503f803",
+      "note": "LEICA M silver-gelatin luminance curve: deep D-max blacks, crisp midtone micro-contrast, smooth highlights"
+    },
+    {
+      "id": "osd_label_orange_and_teal",
+      "block": 1,
+      "offset": "0x21c0cc",
+      "length": 38,
+      "expect_sha256": "036c46e80cdbd0f31114d2232e78a82d9fc6013233ddee74661ac39848d5dd06",
+      "new_hex": "0d0001004f00520041004e00470045002000260020005400450041004c000000000000000000",
+      "note": "Renames English menu label 'PALE&LIGHT COLOR' (16 chars) -> 'ORANGE & TEAL' (13 chars, zero-padded to 38 B)"
+    },
+    {
+      "id": "osd_label_leica_m",
+      "block": 1,
+      "offset": "0x21c0f2",
+      "length": 20,
+      "expect_sha256": "ebad2e77bfac77e0391278653afdc0612ae3cd1834320a5e2da8b6b8696b97c6",
+      "new_hex": "070001004c00450049004300410020004d000000",
+      "note": "Renames English menu label 'POP ART' (7 chars) -> 'LEICA M' (7 chars, exact 20 B fit)"
+    },
+    {
+      "id": "osd_label_everything",
+      "block": 1,
+      "offset": "0x21c106",
+      "length": 26,
+      "expect_sha256": "a49a62b346f26f67178c967499e84377c98ccf9b590da94f6ad406a7e1a98b93",
+      "new_hex": "0a000100450056004500520059005400480049004e0047000000",
+      "note": "Renames English menu label 'LIGHT TONE' (10 chars) -> 'EVERYTHING' (10 chars, exact 26 B fit)"
+    },
+    {
+      "id": "promist_stage2_y_curve",
+      "block": 0,
+      "offset": "0x16cf54",
+      "runtime_address": "0x6f2fe374",
+      "length": 512,
+      "expect_sha256": "c4cb003528ba2ec85866e2b1ed8743cc6674ec42d7a57cbf411c40e6902fec84",
+      "new_hex": "08000a000c000f0011001400160019001b001e0020002300260029002c002f003200350038003b003e004200450049004c005000540058005c006000640068006c007000740078007c008100850089008e00920096009b009f00a300a700ac00b000b400b900bd00c100c600ca00cf00d300d800dc00e100e500ea00ee00f300f800fc00010106010a010f01140118011d01220126012b013001350139013e01420147014c015001550159015e01630167016c017001740179017d01820186018b018f01930198019c01a001a501a901ad01b201b601ba01bf01c301c701cc01d001d401d901dd01e101e501ea01ee01f201f601fb01ff01030207020c021002140218021c022102250229022d02310236023a023e02420246024a024e02530257025b025f02630267026b026f02740278027c028002840288028c029002940298029c02a002a402a802ac02b002b402b802bc02c002c402c802cc02d002d402d802dc02e002e302e702eb02ef02f302f702fb02ff02030306030a030e03120316031a031d032103250329032d033003340338033c033f03430347034a034e035203550359035c036003640367036b036e037203750379037c038003830386038a038d039103940397039b039e03a103a503a803ab03ae03b203b503b803bb03be03c203c503c803cb03ce03d103d403d703da03dd03e003e303e603e903ec03",
+      "note": "PRO-MIST (SOFT FOCUS slot) luminance curve: anchored blacks to prevent milky wash-out, gentle highlight bloom"
+    },
+    {
+      "id": "promist_6axis_saturation",
+      "block": 0,
+      "offset": "0x1718e8",
+      "runtime_address": "0x6f302d08",
+      "length": 12,
+      "expect_sha256": "e01d5b3f589dd12e1d4175e40600989d208cdbc18b78cb44b1ecc0bffe2735e8",
+      "new_hex": "12001600e4ffd0ffe8ffeeff",
+      "note": "PRO-MIST 6-axis saturation in hardware [R,Y,B,G,C,M] order: warm Portra skin tones, pastel sage greens & soft blues"
+    },
+    {
+      "id": "promist_6axis_hue",
+      "block": 0,
+      "offset": "0x1718f4",
+      "runtime_address": "0x6f302d14",
+      "length": 12,
+      "expect_sha256": "8c72676a0e443e114635c1e69eca01b36b7525de594a75a989e8a39389aa8ff7",
+      "new_hex": "fcff020004000a000400feff",
+      "note": "PRO-MIST 6-axis hue in hardware [R,Y,B,G,C,M] order: warm peach skin and sage foliage"
+    },
+    {
+      "id": "trix400_still_pass2_curve",
+      "block": 0,
+      "offset": "0x16d954",
+      "runtime_address": "0x6f2fed74",
+      "length": 512,
+      "expect_sha256": "58e21b8509995cb1bec3f6c229369eb74913cf4e925b8323efeade0414fb9229",
+      "new_hex": "0400060008000a000c000e00100012001400160019001b001e0020002300250028002b002e003000330037003a003d004000440047004a004e005100550058005c006000630067006a006e007200750079007d008100850088008c009000940098009c00a000a400a800ad00b100b500b900bd00c200c600ca00cf00d300d800dc00e100e500ea00ef00f300f800fd00020107010c01110116011b01210126012b01300136013b01400145014b01500156015b01600166016b01700175017b01800185018b01900195019b01a001a501ab01b001b601bb01c001c601cb01d101d601dc01e101e701ec01f101f701fc01020207020c02120217021c02220227022c02310236023c02410246024b02500256025b02600265026a026f0274027a027f02840289028e02930298029d02a202a602ab02b002b502ba02be02c302c702cc02d102d502da02de02e202e702eb02f002f402f902fd02010305030a030e03120316031a031f03230327032b032f03330336033a033e034203450349034c035003530357035a035e036103640368036b036e037103740378037b037e038103840387038a038d0390039203950398039b039e03a003a303a603a803ab03ad03b003b303b503b803ba03bc03bf03c103c403c603c803cb03cd03cf03d203d403d603d803da03dc03df03e103e303e503e703e903eb03ed03ee03f003f203f403",
+      "note": "TRI-X 400 (GRAINY FILM slot) Still/RAW-Edit post-grain curve: opens Zone II-III shadows and smooths chalky highlights"
+    },
+    {
+      "id": "trix400_liveview_movie_curve",
+      "block": 0,
+      "offset": "0x16df54",
+      "runtime_address": "0x6f2ff374",
+      "length": 512,
+      "expect_sha256": "b6b040b6833cf4f0b9bdbbf6f4b5894cd84236363c2afaba83bd7a5a90866352",
+      "new_hex": "0400060008000a000c000e00100012001400160019001b001e0020002300250028002b002e003000330037003a003d004000440047004a004e005100550058005c006000630067006a006e007200750079007d008100850088008c009000940098009c00a000a400a800ad00b100b500b900bd00c200c600ca00cf00d300d800dc00e100e500ea00ef00f300f800fd00020107010c01110116011b01210126012b01300136013b01400145014b01500156015b01600166016b01700175017b01800185018b01900195019b01a001a501ab01b001b601bb01c001c601cb01d101d601dc01e101e701ec01f101f701fc01020207020c02120217021c02220227022c02310236023c02410246024b02500256025b02600265026a026f0274027a027f02840289028e02930298029d02a202a602ab02b002b502ba02be02c302c702cc02d102d502da02de02e202e702eb02f002f402f902fd02010305030a030e03120316031a031f03230327032b032f03330336033a033e034203450349034c035003530357035a035e036103640368036b036e037103740378037b037e038103840387038a038d0390039203950398039b039e03a003a303a603a803ab03ad03b003b303b503b803ba03bc03bf03c103c403c603c803cb03cd03cf03d203d403d603d803da03dc03df03e103e303e503e703e903eb03ed03ee03f003f203f403",
+      "note": "TRI-X 400 (GRAINY FILM slot) Live View & Movie curve matched to Still/RAW-Edit curve"
+    },
+    {
+      "id": "cine800_wb_tungsten_tint",
+      "block": 0,
+      "offset": "0x17156c",
+      "runtime_address": "0x6f30298c",
+      "length": 4,
+      "expect_sha256": "626ece981c808ea2ec95ea044854ce56252a1325a62705e87f317c2439db606d",
+      "new_hex": "e8001c01",
+      "note": "CINE 800 (PIN HOLE slot) WB multipliers (232, 284)/256: CineStill 800T cool tungsten-teal atmosphere"
+    },
+    {
+      "id": "cine800_stage2_y_curve",
+      "block": 0,
+      "offset": "0x16d754",
+      "runtime_address": "0x6f2feb74",
+      "length": 512,
+      "expect_sha256": "c94a48cc083b826c4695cab55dc3c04b6b36477abf44aef48ff1dc7b9ae76418",
+      "new_hex": "0c000e00100012001500170019001c001e0021002300260029002b002e003100340037003a003d004000430046004a004d005100550058005c006000640068006c007000750079007d00820086008a008f00930098009c00a100a500a900ae00b200b700bb00c000c400c800cd00d100d600da00de00e300e700ec00f100f500fa00fe00030107010c01110115011a011f01230128012d01310136013b013f01440149014e01520157015c01600165016a016e01730177017c01810185018a018e01930198019c01a101a601aa01af01b401b901bd01c201c701cb01d001d501d901de01e301e701ec01f101f501fa01fe01030207020c02110215021a021e02220227022b023002340238023d02410245024a024e02520256025b025f02630267026c027002740278027c028102850289028d029102950299029d02a102a502a902ad02b102b502b902bd02c102c502c902cd02d102d502d802dc02e002e402e802eb02ef02f302f602fa02fe020103050308030c031003130317031a031e032103250328032c032f033203360339033d034003440347034a034e035103540358035b035f036203650369036c036f037303760379037d038003830387038a038d039003940397039a039d03a103a403a703aa03ad03b003b403b703ba03bd03c003c303c603c903cc03cf03d203d503d803db03de03e103e303e603e903ec03",
+      "note": "CINE 800 (PIN HOLE slot) cinema print curve: subtle lifted black floor, smooth neon/streetlamp highlight roll-off"
+    },
+    {
+      "id": "cine800_6axis_saturation",
+      "block": 0,
+      "offset": "0x171948",
+      "runtime_address": "0x6f302d68",
+      "length": 12,
+      "expect_sha256": "0e3e12d49fe2c7227da49b7a1137f766341cf3fce3fdbe5734be41f3931e2e86",
+      "new_hex": "440024001800d4ff2600f0ff",
+      "note": "CINE 800 6-axis saturation in hardware [R,Y,B,G,C,M] order: glowing halation reds/ambers & cyan-blues, muted greens"
+    },
+    {
+      "id": "cine800_6axis_hue",
+      "block": 0,
+      "offset": "0x171954",
+      "runtime_address": "0x6f302d74",
+      "length": 12,
+      "expect_sha256": "8c72676a0e443e114635c1e69eca01b36b7525de594a75a989e8a39389aa8ff7",
+      "new_hex": "f4ff080010000a0004000600",
+      "note": "CINE 800 6-axis hue in hardware [R,Y,B,G,C,M] order: fiery vermilion-orange highlights & petrol-teal shadows"
+    },
+    {
+      "id": "osd_label_promist",
+      "block": 1,
+      "offset": "0x21c09c",
+      "length": 26,
+      "expect_sha256": "4d1fc9d0e714011a4531aad027078817e15b81c08352ac9f4d3d15cb66bb765e",
+      "new_hex": "08000100500052004f002d004d00490053005400000000000000",
+      "note": "Renames English menu label 'SOFT FOCUS' (10 chars) -> 'PRO-MIST' (8 chars, zero-padded to 26 B)"
+    },
+    {
+      "id": "osd_label_cine800",
+      "block": 1,
+      "offset": "0x21c0b6",
+      "length": 22,
+      "expect_sha256": "e170a5b8187e5b2cc4eed7c2f31dccf3a1a3d2278f95ca29abe1f7db487c9ffe",
+      "new_hex": "08000100430049004e00450020003800300030000000",
+      "note": "Renames English menu label 'PIN HOLE' (8 chars) -> 'CINE 800' (8 chars, exact 22 B fit)"
+    },
+    {
+      "id": "osd_label_trix400",
+      "block": 1,
+      "offset": "0x21c120",
+      "length": 28,
+      "expect_sha256": "435d9320a9d447d41402ce65ac2b8d0587f1b73840419df058190b0808d861bd",
+      "new_hex": "090001005400520049002d0058002000340030003000000000000000",
+      "note": "Renames English menu label 'GRAINY FILM' (11 chars) -> 'TRI-X 400' (9 chars, zero-padded to 28 B)"
+    },
+    {
+      "id": "promist_liveview_sharp_weight",
+      "block": 0,
+      "offset": "0x3a3634",
+      "runtime_address": "0x6f534a54",
+      "length": 2,
+      "expect_sha256": "73e1afc1fd9896051479dbc8b24a7558d67afdde30d247b208505579faa49c85",
+      "new_hex": "da00",
+      "note": "Sets PRO-MIST Live View / Movie sharp blend weight from 150 to 218 (218/256 = 85.2%)"
+    },
+    {
+      "id": "promist_liveview_blur_weight",
+      "block": 0,
+      "offset": "0x3a363a",
+      "runtime_address": "0x6f534a5a",
+      "length": 1,
+      "expect_sha256": "189f40034be7a199f1fa9891668ee3ab6049f82d38c68be70f596eab2e1857b7",
+      "new_hex": "26",
+      "note": "Sets PRO-MIST Live View / Movie diffusion blend weight from 106 to 38 (38/256 = 14.8%)"
+    },
+    {
+      "id": "promist_still_sharp_weight",
+      "block": 0,
+      "offset": "0x3de459",
+      "runtime_address": "0x6f56f879",
+      "length": 2,
+      "expect_sha256": "73e1afc1fd9896051479dbc8b24a7558d67afdde30d247b208505579faa49c85",
+      "new_hex": "da00",
+      "note": "Sets PRO-MIST Still / RAW-Edit sharp blend weight from 150 to 218 (218/256 = 85.2%)"
+    },
+    {
+      "id": "promist_still_blur_weight",
+      "block": 0,
+      "offset": "0x3de45f",
+      "runtime_address": "0x6f56f87f",
+      "length": 1,
+      "expect_sha256": "189f40034be7a199f1fa9891668ee3ab6049f82d38c68be70f596eab2e1857b7",
+      "new_hex": "26",
+      "note": "Sets PRO-MIST Still / RAW-Edit diffusion blend weight from 106 to 38 (38/256 = 14.8%)"
+    },
+    {
+      "id": "cine800_gentle_radial_vignette",
+      "block": 0,
+      "offset": "0x166740",
+      "runtime_address": "0x6f2f7b60",
+      "length": 128,
+      "expect_sha256": "cf25fb3821d6c857b7dd0b9d90a18dd1265064a916407740dcc8822f4bc9399b",
+      "scale_vignette_from_stock": {
+        "depth_scale": 0.34,
+        "min_gain": 676,
+        "max_gain": 1024
+      },
+      "note": "Scales stock 64-step radial vignette depth to 34% (floor 676/1024 = ~0.6-stop cinema-prime falloff)"
+    }
+  ]
+}
