@@ -12,16 +12,6 @@ film simulations. It does not repair image stabilization.
 > **100% fully charged BLS-1 battery** and do not touch the power button, battery door, or SD card door until the
 > card-access lamp switches from solid red to steady blinking.
 
-## What's Refined in `BODY 1.9`
-
-- **Gentler `PRO-MIST` (`ART 2`):** Reduces the internal diffusion blend from stock `41.4%` (`150/106`) down to
-  **`14.8%`** (`218/38` across Live View, Movie, Still JPEG, and `RAW DATA EDIT`) so fine textures and eyelashes stay
-  crisp while bright lights retain a subtle **1/8 Black Pro-Mist** halation bloom.
-- **Gentler `CINE 800` Vignette (`ART 6`):** Reshapes the 64-step radial vignette lookup table (`0x6f2f7b60`) from
-  pitch-black pinhole corners (`1/1024`) to a natural **~0.6-stop fast-cinema-prime falloff** (`676/1024` at the
-  extreme corners, wide-open `1024` center).
-- **Version Marker:** `MENU` → Setup Menu → `FIRMWARE` displays **`BODY 1.9`**.
-
 ## All 6 `ART` Dial Slots in `BODY 1.9`
 
 | `ART` Slot | Stock Filter | `BODY 1.9` Film Mode | Hardware Character & Look |
@@ -109,6 +99,16 @@ The following photographs show the looks, paired with the filter descriptions in
    stock `1.4` may take longer if unchanged blocks are skipped on incremental updates). Regardless of elapsed time,
    **only switch OFF once the red lamp blinks steadily (~twice per second)**.
 5. Remove `DCOLYMP` from the card, power on, and verify `MENU` → Setup Menu → `FIRMWARE` shows **`BODY 1.9`**.
+
+## What's Refined in `BODY 1.9`
+
+- **Gentler `PRO-MIST` (`ART 2`):** Reduces the internal diffusion blend from stock `41.4%` (`150/106`) down to
+  **`14.8%`** (`218/38` across Live View, Movie, Still JPEG, and `RAW DATA EDIT`) so fine textures and eyelashes stay
+  crisp while bright lights retain a subtle **1/8 Black Pro-Mist** halation bloom.
+- **Gentler `CINE 800` Vignette (`ART 6`):** Reshapes the 64-step radial vignette lookup table (`0x6f2f7b60`) from
+  pitch-black pinhole corners (`1/1024`) to a natural **~0.6-stop fast-cinema-prime falloff** (`676/1024` at the
+  extreme corners, wide-open `1024` center).
+- **Version Marker:** `MENU` → Setup Menu → `FIRMWARE` displays **`BODY 1.9`**.
 
 ## Repository Documentation
 
