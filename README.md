@@ -40,7 +40,7 @@ RAW; the remaining examples correspond to the custom `ART` dial slots.
   <tr>
     <td valign="top" width="50%">
       <img src="images/art-filters/standard.jpg" alt="Standard color example: a framed blue-and-white sign against a brick wall" width="280">
-      <p><strong>Standard (JPG &amp; RAW)</strong></p>
+      <p><strong>Standard</strong></p>
     </td>
     <td valign="top" width="50%">
       <img src="images/art-filters/leica-m.jpg" alt="LEICA M monochrome example: a framed sign and brick wall rendered in black and white" width="280">
