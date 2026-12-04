@@ -24,15 +24,14 @@
 | **ART 1** | `POP ART` | **`LEICA M`** | Pure, grain-free monochrome with yellow-orange optical filter (`[102, 128, 26]`), deep blacks & silver highlight roll-off |
 | **ART 2** | `SOFT FOCUS` | **`PRO-MIST`** | Subtle `14.8%` 1/8 Black Pro-Mist highlight bloom + warm Portra tones & anchored shadows |
 | **ART 3** | `PALE&LIGHT COLOR` | **`ORANGE & TEAL`** | Architecture & automotive grade: warm amber tint, petrol-teal blues, muted foliage greens & crisp blacks |
-| **ART 4** | `LIGHT TONE` | **`EVERYTHING`** | Everyday & portrait LUT: vibrant warm reds/skin/tan, muted sage greens & soft sky blues, clean neutral whites |
+| **ART 4** | `LIGHT TONE` | **`EVERYTHING`** | Everyday & portrait LUT: vibrant warm reds/skin/tan, muted sage greens & soft sky blues, clean neutral whites — inspired by MicroFourNerds |
 | **ART 5** | `GRAINY FILM` | **`TRI-X 400`** | Classic 35mm street reportage B&W: pairs the hardware film-grain overlay with open Zone II–III shadows & smooth highlights |
 | **ART 6** | `PIN HOLE` | **`CINE 800`** | CineStill 800T night/vintage cinema stock: cool tungsten cyan-teal balance, glowing reds & subtle ~0.6-stop lens vignette |
 
 ## Art Filter Photo Examples
 
-The photographs are paired with the filter descriptions in ascending original filename order:
-`PC040164.JPG`, then `PC040166.JPG` through `PC040171.JPG`. Standard is available in both JPG and RAW; the remaining
-examples correspond to the custom `ART` dial slots.
+The following photographs show the looks, paired with the filter descriptions in ascending original filename order:
+`PC040164.JPG`, then `PC040166.JPG` through `PC040171.JPG`.
 
 > **Photo copyright:** These photographs are © 2026 MrJoshMurray, all rights reserved. They are excluded from this
 > project's MIT licence. No permission is granted to reuse, copy, distribute, or modify them.
@@ -41,7 +40,7 @@ examples correspond to the custom `ART` dial slots.
   <tr>
     <td valign="top" width="50%">
       <img src="images/art-filters/PC040164.JPG" alt="Standard color example: a framed blue-and-white sign against a brick wall" width="280">
-      <p><strong>Standard (JPG &amp; RAW)</strong></p>
+      <p><strong>Standard</strong></p>
     </td>
     <td valign="top" width="50%">
       <img src="images/art-filters/PC040166.JPG" alt="LEICA M monochrome example: a framed sign and brick wall rendered in black and white" width="280">
