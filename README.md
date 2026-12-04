@@ -30,8 +30,7 @@
 
 ## Art Filter Photo Examples
 
-The following photographs show the looks in the same order as the list below. Standard is available in both JPG and
-RAW; the remaining examples correspond to the custom `ART` dial slots.
+The following photographs show the looks.
 
 > **Photo copyright:** These photographs are © 2026 MrJoshMurray, all rights reserved. They are excluded from this
 > project's MIT licence. No permission is granted to reuse, copy, distribute, or modify them.
