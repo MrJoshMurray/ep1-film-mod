@@ -3,6 +3,8 @@
 This unofficial firmware suppresses the E-P1's broken-IBIS warning and replaces all six stock ART filters with modern
 film simulations. It does not repair image stabilization.
 
+**Co-authors:** MrJoshMurray, GitHub Copilot, and Gemini.
+
 > [!CAUTION]
 > **Experimental, unofficial firmware. Use entirely at your own risk.**
 > There is **no established unbricking / recovery procedure** for an Olympus PEN E-P1 if a firmware flash is
