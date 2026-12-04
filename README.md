@@ -28,6 +28,54 @@
 | **ART 5** | `GRAINY FILM` | **`TRI-X 400`** | Classic 35mm street reportage B&W: pairs the hardware film-grain overlay with open Zone II–III shadows & smooth highlights |
 | **ART 6** | `PIN HOLE` | **`CINE 800`** | CineStill 800T night/vintage cinema stock: cool tungsten cyan-teal balance, glowing reds & subtle ~0.6-stop lens vignette |
 
+## Art Filter Photo Examples
+
+The following photographs show the looks in the same order as the list below. Standard is available in both JPG and
+RAW; the remaining examples correspond to the custom `ART` dial slots.
+
+> **Photo copyright:** These photographs are © 2026 MrJoshMurray, all rights reserved. They are excluded from this
+> project's MIT licence. No permission is granted to reuse, copy, distribute, or modify them.
+
+<table>
+  <tr>
+    <td valign="top" width="50%">
+      <img src="images/art-filters/standard.jpg" alt="Standard color example: a framed blue-and-white sign against a brick wall" width="280">
+      <p><strong>Standard (JPG &amp; RAW)</strong></p>
+    </td>
+    <td valign="top" width="50%">
+      <img src="images/art-filters/leica-m.jpg" alt="LEICA M monochrome example: a framed sign and brick wall rendered in black and white" width="280">
+      <p><strong>LEICA M</strong> — Pure, grain-free monochrome with yellow-orange optical filter, deep blacks &amp; silver highlight roll-off</p>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top" width="50%">
+      <img src="images/art-filters/pro-mist.jpg" alt="PRO-MIST example: a warmly rendered framed blue-and-white sign against a brick wall" width="280">
+      <p><strong>PRO-MIST</strong> — Subtle 14.8% 1/8 Black Pro-Mist highlight bloom + warm Portra tones &amp; anchored shadows</p>
+    </td>
+    <td valign="top" width="50%">
+      <img src="images/art-filters/orange-and-teal.jpg" alt="ORANGE &amp; TEAL example: a framed sign with petrol-teal blues and warm brick tones" width="280">
+      <p><strong>ORANGE &amp; TEAL</strong> — Architecture &amp; automotive grade: warm amber tint, petrol-teal blues, muted foliage greens &amp; crisp blacks</p>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top" width="50%">
+      <img src="images/art-filters/everything.jpg" alt="EVERYTHING example: a framed sign with muted blue tones and warm brick" width="280">
+      <p><strong>EVERYTHING</strong> — Everyday &amp; portrait LUT: vibrant warm reds/skin/tan, muted sage greens &amp; soft sky blues, clean neutral whites — inspired by MicroFourNerds</p>
+    </td>
+    <td valign="top" width="50%">
+      <img src="images/art-filters/tri-x-400.jpg" alt="TRI-X 400 example: a grainy black-and-white street-style image of a framed sign and brick wall" width="280">
+      <p><strong>TRI-X 400</strong> — Classic 35mm street reportage B&amp;W: pairs the hardware film-grain overlay with open Zone II–III shadows &amp; smooth highlights</p>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top" width="50%">
+      <img src="images/art-filters/cine-800.jpg" alt="CINE 800 example: a framed sign with a cool cyan-teal cast and subtle vignette" width="280">
+      <p><strong>CINE 800</strong> — CineStill 800T night/vintage cinema stock: cool tungsten cyan-teal balance, glowing reds &amp; subtle ~0.6-stop lens vignette</p>
+    </td>
+    <td></td>
+  </tr>
+</table>
+
 ## Build on macOS
 
 1. Unzip the builder archive so you have this repository folder on your Mac.

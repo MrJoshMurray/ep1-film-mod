@@ -12,6 +12,9 @@ parameters, and documentation in this repository.
 
 ## Not Covered by the MIT Licence
 
+- **Photographs:** The photographs in [`images/art-filters/`](images/art-filters/) are © 2026 MrJoshMurray, all rights
+  reserved. They are excluded from this project's MIT licence. No permission is granted to reuse, copy, distribute, or
+  modify these photographs.
 - **Olympus firmware:** **No Olympus firmware binary or stock lookup-table bytes are included in this repository.**
   Users supply their own copy of `OLY_E_068_1402_0000_0000.BIN`. Input verification uses SHA-256 digests (`expect_sha256`
   and `context_checks` in `build.json`), and any stock base curves reused by a slot are copied locally from the user's
